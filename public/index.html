@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EWS Календарь</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <h1>Ваш календарь Exchange в одном окне</h1>
+        <p>
+          Введите параметры подключения EWS, и лендинг покажет встречи в удобном
+          месячном календаре.
+        </p>
+      </section>
+
+      <section class="card">
+        <form id="connection-form" class="form">
+          <div class="grid">
+            <label>
+              Hostname
+              <input
+                type="text"
+                name="hostname"
+                placeholder="mail.company.local или https://mail.company.local"
+                required
+              />
+            </label>
+            <label>
+              Login
+              <input type="text" name="login" placeholder="DOMAIN\\user или user@company.com" required />
+            </label>
+            <label>
+              Password
+              <input type="password" name="password" required />
+            </label>
+            <label>
+              EWS path
+              <input type="text" name="ewsPath" value="/EWS/Exchange.asmx" />
+            </label>
+            <label>
+              Горизонт (дней)
+              <input type="number" name="rangeDays" value="30" min="1" max="180" />
+            </label>
+          </div>
+          <button id="load-button" type="submit">Загрузить календарь</button>
+          <p id="status" class="status"></p>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="calendar-head">
+          <button id="prev-month" type="button">◀</button>
+          <h2 id="month-title"></h2>
+          <button id="next-month" type="button">▶</button>
+        </div>
+        <div class="weekdays">
+          <span>Пн</span>
+          <span>Вт</span>
+          <span>Ср</span>
+          <span>Чт</span>
+          <span>Пт</span>
+          <span>Сб</span>
+          <span>Вс</span>
+        </div>
+        <div id="calendar-grid" class="calendar-grid"></div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "ews-landing-calendar",
+  "version": "1.0.0",
+  "description": "Landing page with EWS calendar integration",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "ews",
+    "calendar",
+    "landing"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

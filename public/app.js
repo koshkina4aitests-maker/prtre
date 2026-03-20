@@ -5,12 +5,18 @@ const monthTitleNode = document.getElementById("month-title");
 const prevMonthButton = document.getElementById("prev-month");
 const nextMonthButton = document.getElementById("next-month");
 const loadButton = document.getElementById("load-button");
+const authModeNode = document.getElementById("auth-mode");
+const oauth2FieldsNode = document.getElementById("oauth2-fields");
+const basicFieldsNode = document.getElementById("basic-fields");
 
 let currentMonth = new Date();
 currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), 1);
 let events = [];
 
 renderCalendar();
+syncAuthModeVisibility();
+
+authModeNode.addEventListener("change", syncAuthModeVisibility);
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -20,10 +26,19 @@ form.addEventListener("submit", async (event) => {
   const formData = new FormData(form);
   const payload = {
     hostname: String(formData.get("hostname") || "").trim(),
+    authMode: String(formData.get("authMode") || "oauth2"),
     login: String(formData.get("login") || "").trim(),
     password: String(formData.get("password") || ""),
     ewsPath: String(formData.get("ewsPath") || "").trim() || "/EWS/Exchange.asmx",
     rangeDays: Number(formData.get("rangeDays") || 30),
+    oauth2: {
+      tokenEndpoint: String(formData.get("oauthTokenEndpoint") || "").trim(),
+      clientId: String(formData.get("oauthClientId") || "").trim(),
+      clientSecret: String(formData.get("oauthClientSecret") || ""),
+      scope: String(formData.get("oauthScope") || "").trim(),
+      grantType: String(formData.get("oauthGrantType") || "client_credentials").trim() || "client_credentials",
+      accessToken: String(formData.get("oauthAccessToken") || "").trim(),
+    },
   };
 
   try {
@@ -151,6 +166,12 @@ function groupEventsByDay(items) {
 function setStatus(message, isError) {
   statusNode.textContent = message;
   statusNode.classList.toggle("error", Boolean(isError));
+}
+
+function syncAuthModeVisibility() {
+  const isOauth2 = authModeNode.value === "oauth2";
+  oauth2FieldsNode.classList.toggle("hidden", !isOauth2);
+  basicFieldsNode.classList.toggle("hidden", isOauth2);
 }
 
 function toDateKey(date) {

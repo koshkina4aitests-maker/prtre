@@ -29,12 +29,11 @@
               />
             </label>
             <label>
-              Login
-              <input type="text" name="login" placeholder="DOMAIN\\user или user@company.com" required />
-            </label>
-            <label>
-              Password
-              <input type="password" name="password" required />
+              Тип авторизации
+              <select id="auth-mode" name="authMode">
+                <option value="oauth2" selected>OAuth2</option>
+                <option value="basic">Basic Auth</option>
+              </select>
             </label>
             <label>
               EWS path
@@ -45,6 +44,52 @@
               <input type="number" name="rangeDays" value="30" min="1" max="180" />
             </label>
           </div>
+
+          <div id="oauth2-fields" class="grid auth-grid">
+            <label>
+              OAuth2 token endpoint
+              <input
+                type="text"
+                name="oauthTokenEndpoint"
+                placeholder="https://login.microsoftonline.com/{tenant-id}/oauth2/v2.0/token"
+              />
+            </label>
+            <label>
+              OAuth2 client id
+              <input type="text" name="oauthClientId" placeholder="Application (client) ID" />
+            </label>
+            <label>
+              OAuth2 client secret
+              <input type="password" name="oauthClientSecret" placeholder="Client secret" />
+            </label>
+            <label>
+              OAuth2 scope
+              <input type="text" name="oauthScope" value="https://outlook.office365.com/.default" />
+            </label>
+            <label>
+              Готовый access token (опционально)
+              <input type="password" name="oauthAccessToken" placeholder="Если заполнен, endpoint/client не нужны" />
+            </label>
+            <label>
+              grant_type
+              <input type="text" name="oauthGrantType" value="client_credentials" />
+            </label>
+          </div>
+
+          <div id="basic-fields" class="grid auth-grid hidden">
+            <label>
+              Login
+              <input type="text" name="login" placeholder="DOMAIN\\user или user@company.com" />
+            </label>
+            <label>
+              Password
+              <input type="password" name="password" />
+            </label>
+          </div>
+
+          <p class="hint">
+            Для OAuth2 можно либо передать готовый access token, либо дать token endpoint + client id/secret.
+          </p>
           <button id="load-button" type="submit">Загрузить календарь</button>
           <p id="status" class="status"></p>
         </form>
